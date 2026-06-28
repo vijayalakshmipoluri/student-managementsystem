@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold" style="color:#1a237e;">👥 All Students</h2>
+    <a routerLink="/add" class="btn btn-primary">➕ Add Student</a>
+  </div>
+
+  <div *ngIf="students.length === 0" class="alert alert-warning text-center">
+    No students found. <a routerLink="/add">Add one now!</a>
+  </div>
+
+  <div class="card shadow-sm border-0" *ngIf="students.length > 0">
+    <table class="table table-hover mb-0">
+      <thead style="background:#e8eaf6;">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th>GPA</th>
+          <th>Grade</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of students">
+          <td><code>{{ s.id }}</code></td>
+          <td class="fw-semibold">{{ s.name }}</td>
+          <td class="text-muted">{{ s.email }}</td>
+          <td>{{ s.course }}</td>
+          <td class="fw-bold">{{ s.gpa }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'bg-success': s.gpa >= 8.5,
+              'bg-primary': s.gpa >= 7 && s.gpa < 8.5,
+              'bg-warning text-dark': s.gpa >= 5 && s.gpa < 7,
+              'bg-danger': s.gpa < 5
+            }">
+              {{ s.gpa >= 8.5 ? 'A' : s.gpa >= 7 ? 'B' : s.gpa >= 5 ? 'C' : 'F' }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-danger btn-sm" (click)="delete(s.id)">🗑 Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
